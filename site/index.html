@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estuda um baralho de flashcards: vira, marca e revê.">
+  <title>Study Flashcards</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Study Flashcards</h1>
+    <p class="tagline">Fundamentos da web</p>
+  </header>
+
+  <main class="app">
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="study" class="study" aria-labelledby="study-title">
+      <h2 id="study-title" class="visually-hidden">Estudo</h2>
+
+      <div class="progress">
+        <p id="progress-text" class="progress-text">1 / 1</p>
+        <progress id="progress-bar" value="0" max="1" aria-label="Progresso no baralho"></progress>
+      </div>
+
+      <button id="card" class="card" type="button">
+        <span class="card-inner">
+          <span class="card-face card-front">
+            <span class="card-label">Pergunta</span>
+            <span id="card-front-text" class="card-text"></span>
+          </span>
+          <span class="card-face card-back">
+            <span class="card-label">Resposta</span>
+            <span id="card-back-text" class="card-text"></span>
+          </span>
+        </span>
+      </button>
+
+      <p id="hint" class="hint">Toca no cartão para ver a resposta.</p>
+
+      <div class="mark-actions">
+        <button id="mark-known" class="btn btn-known" type="button" disabled>
+          <span aria-hidden="true">✓</span> Sabido
+        </button>
+        <button id="mark-review" class="btn btn-review" type="button" disabled>
+          <span aria-hidden="true">↻</span> A rever
+        </button>
+      </div>
+
+      <button id="shuffle-study" class="btn btn-ghost" type="button">
+        <span aria-hidden="true">⤮</span> Baralhar
+      </button>
+    </section>
+
+    <section id="summary" class="summary" aria-labelledby="summary-title" hidden>
+      <h2 id="summary-title" tabindex="-1">Resumo</h2>
+
+      <div class="stats">
+        <p class="stat stat-known">
+          <span class="stat-icon" aria-hidden="true">✓</span>
+          <strong id="known-count" class="stat-number">0</strong>
+          <span id="known-label">sabidos</span>
+        </p>
+        <p class="stat stat-review">
+          <span class="stat-icon" aria-hidden="true">↻</span>
+          <strong id="review-count" class="stat-number">0</strong>
+          <span>a rever</span>
+        </p>
+      </div>
+
+      <h3>Cartões a rever</h3>
+      <ul id="review-list" class="review-list"></ul>
+      <p id="review-empty" class="review-empty" hidden>Não há cartões a rever.</p>
+
+      <div class="summary-actions">
+        <button id="restart" class="btn btn-primary" type="button">Recomeçar</button>
+        <button id="shuffle-summary" class="btn btn-ghost" type="button">
+          <span aria-hidden="true">⤮</span> Baralhar
+        </button>
+      </div>
+    </section>
+
+    <p id="live" class="visually-hidden" aria-live="polite"></p>
+  </main>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
