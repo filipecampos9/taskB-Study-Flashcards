@@ -17,6 +17,9 @@ Marcar cada passo como passou/falhou. Referências aos requisitos entre parênte
 3. Clicar no cartão → mostra o verso com animação de rotação. Clicar outra vez → frente. (FR-004, FR-014)
 4. Após virar, "Sabido" e "A rever" ficam ativos. (FR-006)
 5. Clicar "Sabido" → aparece "2 / 10", frente do cartão 2, barra avança. (FR-007, FR-008)
+5a. Com o cartão virado (verso visível), clicar "A rever" e observar a troca: o novo cartão
+    aparece logo de frente, **sem rotação** e sem nunca mostrar o seu verso. Repetir com o
+    painel Animations do DevTools a 10% de velocidade para confirmar. (data-model.md, transição `mark`)
 
 ### B. Teclado (SC-002)
 
@@ -53,3 +56,11 @@ Marcar cada passo como passou/falhou. Referências aos requisitos entre parênte
 
 22. Editar o texto de um cartão em `site/cards.js`, recarregar → alteração visível sem tocar em `app.js`.
 23. Apagar `cards.js` temporariamente (ou deixar < 8 cartões) → mensagem de erro visível.
+
+### H. Desempenho e primeira utilização
+
+24. DevTools → Network: cache desativada, throttling "Fast 4G", recarregar. O cartão 1 está
+    visível e clicável em < 2 s, e o total transferido é < 30 KB. (SC-005, plan.md)
+25. Pedir a uma pessoa que nunca viu a app para "estudar o primeiro cartão", sem mais
+    instruções. Cronometrar desde a página visível até ter virado e marcado o cartão 1:
+    < 15 s. (SC-001)

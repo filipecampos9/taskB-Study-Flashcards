@@ -59,10 +59,10 @@ visível (quickstart.md A1–A5, B6–B7).
 
 - [ ] T007 [US1] Em `site/app.js`, `renderStudy()`: preencher `.card-front`/`.card-back` com `textContent` (nunca `innerHTML`) a partir do cartão em `Session.order[Session.position]`; aplicar classe `is-flipped` conforme data-model.md `Session.flipped`; definir `aria-label` do cartão com o lado visível ("Frente: … Ativar para ver o verso" / "Verso: … Ativar para ver a frente"); `disabled` dos botões de marcação conforme data-model.md `Session.seenBack` (research.md R5)
 - [ ] T008 [US1] Em `site/app.js`, handler `click` do cartão: transição "flip" do data-model.md (`Session.flipped`, `Session.seenBack`), depois `render()`; Enter/Espaço funcionam pelo `<button>` nativo, sem `keydown` manual
-- [ ] T009 [P] [US1] Em `site/styles.css`, cartão 3D: `.card` com `perspective`, `.card-inner` com `transform-style: preserve-3d` e `transition: transform`, `.is-flipped .card-inner { transform: rotateY(180deg) }`, faces com `backface-visibility: hidden` e `.card-back` pré-rodada; altura mínima, texto com `overflow-wrap: anywhere` dentro dos limites a 320 px; `@media (prefers-reduced-motion: reduce)` remove a transição (research.md R4)
-- [ ] T010 [US1] Em `site/app.js`, handlers de "Sabido"/"A rever": transição "mark" do data-model.md, gravando em `Session.marks` só os valores `"known"`/`"review"` e avançando `Session.position` dentro de 0..T-1; ao avançar, `render()`, foco no cartão e anúncio "Cartão N de T" na região `aria-live`; no último cartão, `Session.view = "summary"` (renderizado na US2) (research.md R7)
+- [ ] T009 [P] [US1] Em `site/styles.css`, cartão 3D: `.card` com `perspective`, `.card-inner` com `transform-style: preserve-3d` e `transition: transform`, `.is-flipped .card-inner { transform: rotateY(180deg) }`, faces com `backface-visibility: hidden` e `.card-back` pré-rodada; altura mínima, texto com `overflow-wrap: anywhere` dentro dos limites a 320 px; `@media (prefers-reduced-motion: reduce)` remove a transição (research.md R4); classe utilitária `.no-anim .card-inner { transition: none }` usada por T010 para trocar de cartão sem rotação
+- [ ] T010 [US1] Em `site/app.js`, handlers de "Sabido"/"A rever": transição "mark" do data-model.md, gravando em `Session.marks` só os valores `"known"`/`"review"` e avançando `Session.position` dentro de 0..T-1; ao avançar, aplicar a regra de apresentação da transição `mark` do data-model.md (troca instantânea): adicionar `.no-anim` ao cartão, `render()`, forçar reflow (ex.: ler `offsetWidth`) e remover `.no-anim`, para que o verso do cartão seguinte nunca fique visível; foco no cartão e anúncio "Cartão N de T" na região `aria-live`; no último cartão, `Session.view = "summary"` (renderizado na US2) (research.md R7)
 - [ ] T011 [P] [US1] Em `site/styles.css`, botões de marcação lado a lado (empilhados se faltar espaço), cores `--color-known`/`--color-review` com ícone + texto, estado `:disabled` visível mas distinguível, contraste AA em todos os estados
-- [ ] T012 [US1] Verificação manual: executar quickstart.md A1–A5 e B6–B7; corrigir falhas em `site/app.js`/`site/styles.css`
+- [ ] T012 [US1] Verificação manual: executar quickstart.md A1–A5a e B6–B7; corrigir falhas em `site/app.js`/`site/styles.css`
 
 **Checkpoint**: US1 funcional e verificada isoladamente — MVP.
 
@@ -107,7 +107,9 @@ os mesmos 10 cartões (quickstart.md D12–D14).
 - [ ] T023 Verificar movimento reduzido e leitor de ecrã (quickstart.md E19, F21); corrigir em `site/styles.css`/`site/app.js`
 - [ ] T024 Verificar separação de dados e erro de dados inválidos (quickstart.md G22–G23) em `site/cards.js`/`site/app.js`
 - [ ] T025 Rever legibilidade de `site/app.js` (funções curtas, nomes claros, sem código morto) e executar o quickstart.md completo uma última vez
-- [ ] T026 Publicar no Netlify a pasta `site/` via `netlify.toml` (pedir confirmação ao utilizador antes) e repetir quickstart.md A1–A5 e E15 no URL publicado
+- [ ] T026 Verificar desempenho (SC-005 e plan.md Performance Goals): DevTools com rede "Fast 4G" e cache desativada, confirmar página pronta a usar em < 2 s e transferência total de `site/` < 30 KB (quickstart.md H24); reduzir em `site/styles.css`/`site/app.js` se falhar
+- [ ] T027 Teste de primeira utilização (SC-001): pessoa que nunca viu a app, sem instruções, cronometrar até virar e marcar o primeiro cartão; < 15 s (quickstart.md H25); se falhar, ajustar rótulos/dicas visuais em `site/index.html`/`site/styles.css`
+- [ ] T028 Publicar no Netlify a pasta `site/` via `netlify.toml` (pedir confirmação ao utilizador antes) e repetir quickstart.md A1–A5, E15 e H24 no URL publicado
 
 ---
 
@@ -133,7 +135,7 @@ os mesmos 10 cartões (quickstart.md D12–D14).
 - Phase 1: T002, T003, T004 (três ficheiros diferentes)
 - US1: T009 e T011 (CSS) em paralelo com T007 → T008 → T010 (JS)
 - US2: T016 (CSS) em paralelo com T013 → T014 → T015 (JS)
-- Polish: T021 em paralelo com T024
+- Polish: T021 em paralelo com T024; T027 (pessoa externa) pode decorrer em paralelo com T026
 
 ---
 
@@ -162,7 +164,7 @@ Task: "T007 [US1] renderStudy() em site/app.js"   # seguido de T008, T010
 2. + US1 → verificar → MVP
 3. + US2 → verificar → sessão completa com resumo
 4. + US3 → verificar → baralhar
-5. Polish → verificação completa → publicar (T026)
+5. Polish → verificação completa → publicar (T028)
 
 ---
 

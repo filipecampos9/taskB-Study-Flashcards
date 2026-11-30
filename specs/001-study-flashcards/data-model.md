@@ -38,4 +38,9 @@ mark(m):          requer seenBack; marks[id atual] = m;
                   senão → view="summary"
 ```
 
+Regra de apresentação na transição `mark`: a troca para o cartão seguinte é **instantânea**
+(sem animação de rotação). O cartão anterior pode estar virado; se a rotação de volta fosse
+animada, a face de trás mostraria o verso do cartão seguinte durante a animação, revelando a
+resposta. A animação aplica-se só à transição `flip`.
+
 Invariante: em `view="summary"`, `marks.size === total` e `known + review === total` (SC-003).
